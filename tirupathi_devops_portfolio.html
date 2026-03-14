@@ -1,0 +1,195 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#0a0e1a;--surface:#111827;--surface2:#1a2234;--border:#1e2d45;
+    --accent:#00d4ff;--accent2:#7c3aed;--green:#10b981;--amber:#f59e0b;
+    --text:#e2e8f0;--muted:#64748b;--mono:'Space Mono',monospace;--sans:'Syne',sans-serif;
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;}
+  .hero{position:relative;padding:3.5rem 2rem 2.5rem;border-bottom:1px solid var(--border);}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%, rgba(0,212,255,0.06) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(124,58,237,0.08) 0%, transparent 50%);pointer-events:none;}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid rgba(0,212,255,0.3);padding:4px 10px;border-radius:4px;margin-bottom:1.2rem;letter-spacing:0.05em;}
+  .badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  .hero h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:0.5rem;}
+  .hero h1 span{color:var(--accent);}
+  .subtitle{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:1.5rem;letter-spacing:0.03em;}
+  .subtitle span{color:var(--accent2);}
+  .stats-row{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.5rem;}
+  .stat{display:flex;flex-direction:column;}
+  .stat-num{font-size:1.6rem;font-weight:800;color:var(--text);}
+  .stat-label{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.05em;}
+  .terminal-bar{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:2rem 2rem 0;}
+  .term-header{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface2);}
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#ef4444;}.dot.y{background:#f59e0b;}.dot.g{background:#10b981;}
+  .term-title{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px;}
+  .term-body{padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:2;}
+  .term-line{display:flex;gap:8px;}
+  .prompt{color:var(--green);}
+  .cmd{color:var(--text);}
+  .out{color:var(--muted);padding-left:1.2rem;}
+  .section{padding:2rem 2rem 1rem;}
+  .section-label{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:1.5rem;}
+  .skill-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;transition:border-color 0.2s,transform 0.2s;cursor:default;}
+  .skill-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .skill-icon{font-size:20px;margin-bottom:6px;}
+  .skill-name{font-weight:700;font-size:13px;margin-bottom:3px;}
+  .skill-level{font-family:var(--mono);font-size:10px;color:var(--muted);}
+  .skill-bar{height:2px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden;}
+  .skill-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+  .proj-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;transition:border-color 0.2s;}
+  .proj-card:hover{border-color:rgba(0,212,255,0.4);}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+  .proj-title{font-weight:700;font-size:14px;}
+  .proj-tag{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:4px;border:1px solid;}
+  .proj-tag.infra{color:#00d4ff;border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.06);}
+  .proj-tag.cicd{color:#10b981;border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.06);}
+  .proj-tag.k8s{color:#7c3aed;border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.06);}
+  .proj-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px;}
+  .proj-stack{display:flex;flex-wrap:wrap;gap:5px;}
+  .pill{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);padding:2px 7px;border-radius:4px;}
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;padding:1.5rem 2rem 2rem;}
+  .contact-btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;padding:8px 16px;border-radius:6px;border:1px solid var(--border);color:var(--text);background:var(--surface);cursor:pointer;transition:all 0.2s;text-decoration:none;}
+  .contact-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .contact-btn.primary{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700;}
+  .contact-btn.primary:hover{opacity:0.85;}
+  .divider{height:1px;background:var(--border);margin:0 2rem;}
+</style>
+
+<div style="background:var(--bg);min-height:100vh;color:var(--text);">
+
+<div class="hero">
+  <div class="badge"><span class="badge-dot"></span>open to opportunities</div>
+  <h1>Tirupathi<br><span>DevOps Engineer</span></h1>
+  <div class="subtitle">4 yrs · AWS Cloud · <span>Infrastructure as Code</span></div>
+  <div class="stats-row">
+    <div class="stat"><span class="stat-num">4+</span><span class="stat-label">YRS EXP</span></div>
+    <div class="stat"><span class="stat-num">15+</span><span class="stat-label">PROJECTS</span></div>
+    <div class="stat"><span class="stat-num">99.9%</span><span class="stat-label">UPTIME SLA</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">CORE TOOLS</span></div>
+  </div>
+</div>
+
+<div class="terminal-bar">
+  <div class="term-header">
+    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+    <span class="term-title">tirupathi@devops ~ zsh</span>
+  </div>
+  <div class="term-body">
+    <div class="term-line"><span class="prompt">$</span><span class="cmd">whoami --verbose</span></div>
+    <div class="term-line"><span class="out">→ DevOps Engineer with 4 years automating cloud infra at scale</span></div>
+    <div class="term-line"><span class="prompt">$</span><span class="cmd">cat skills.yaml | grep expertise</span></div>
+    <div class="term-line"><span class="out">→ Terraform · Docker · Kubernetes · CI/CD · Ansible · AWS</span></div>
+    <div class="term-line"><span class="prompt">$</span><span class="cmd">git log --oneline -1</span></div>
+    <div class="term-line"><span class="out">→ feat: reduced deployment time by 70% via pipeline optimization</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">skills & tools</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">AWS Cloud</div>
+      <div class="skill-level">EC2 · S3 · EKS · RDS · IAM</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏗️</div>
+      <div class="skill-name">Terraform</div>
+      <div class="skill-level">IaC · Modules · Workspaces</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🐳</div>
+      <div class="skill-name">Docker</div>
+      <div class="skill-level">Compose · Registry · Build</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Kubernetes</div>
+      <div class="skill-level">EKS · Helm · HPA · RBAC</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔁</div>
+      <div class="skill-name">CI/CD</div>
+      <div class="skill-level">Jenkins · GitHub Actions · ArgoCD</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📦</div>
+      <div class="skill-name">Ansible</div>
+      <div class="skill-level">Playbooks · Roles · Vault</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+  <div class="section-label">featured projects</div>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-title">Multi-Region AWS Infra</div>
+        <div class="proj-tag infra">INFRA</div>
+      </div>
+      <div class="proj-desc">Provisioned highly-available multi-region architecture on AWS using Terraform modules, achieving 99.99% uptime with automated failover.</div>
+      <div class="proj-stack">
+        <span class="pill">Terraform</span><span class="pill">AWS VPC</span><span class="pill">Route53</span><span class="pill">RDS</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-title">Zero-Downtime K8s Pipeline</div>
+        <div class="proj-tag cicd">CI/CD</div>
+      </div>
+      <div class="proj-desc">Built end-to-end GitOps pipeline using ArgoCD + GitHub Actions for zero-downtime rolling deployments on EKS with automated rollback.</div>
+      <div class="proj-stack">
+        <span class="pill">ArgoCD</span><span class="pill">GitHub Actions</span><span class="pill">EKS</span><span class="pill">Helm</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-title">Microservices Migration</div>
+        <div class="proj-tag k8s">K8S</div>
+      </div>
+      <div class="proj-desc">Containerized 12-service monolith using Docker, orchestrated with Kubernetes, reducing infrastructure cost by 40% via autoscaling.</div>
+      <div class="proj-stack">
+        <span class="pill">Docker</span><span class="pill">K8s HPA</span><span class="pill">Prometheus</span><span class="pill">Grafana</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-title">Ansible Server Automation</div>
+        <div class="proj-tag infra">INFRA</div>
+      </div>
+      <div class="proj-desc">Automated configuration management of 200+ EC2 instances with Ansible playbooks, reducing manual ops effort by 80%.</div>
+      <div class="proj-stack">
+        <span class="pill">Ansible</span><span class="pill">EC2</span><span class="pill">Vault</span><span class="pill">AWX</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section" style="padding-bottom:0.5rem;">
+  <div class="section-label">contact</div>
+</div>
+<div class="contact-row">
+  <button class="contact-btn primary" onclick="sendPrompt('Generate a resume PDF for Tirupathi DevOps Engineer')">Download Resume</button>
+  <button class="contact-btn" onclick="sendPrompt('What certifications should Tirupathi pursue for AWS DevOps?')">Certifications ↗</button>
+  <button class="contact-btn" onclick="sendPrompt('Suggest more DevOps projects to add to the portfolio')">More Projects ↗</button>
+</div>
+
+</div>
